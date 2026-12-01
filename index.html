@@ -35,7 +35,7 @@
     <div>
       <span class="pill"><i></i>Ứng dụng cho Windows 10, 11 · Miễn phí</span>
       <h1>Mọi file văn phòng trong một kho <em>khóa kín</em>, ngay trên máy bạn</h1>
-      <p class="lead">Kéo file vào FileKho: ứng dụng đặt tên chuẩn, xếp đúng thư mục và mã hóa từng file. Bản sao lưu lên Google Drive cũng đã mã hóa, nên mở Drive ra cũng không ai đọc được.</p>
+      <p class="lead">Kéo file vào FileKho: ứng dụng đặt tên chuẩn, xếp đúng thư mục và mã hóa từng file. Muốn sao lưu thì nối Google Drive của bạn; file được mã hóa trước khi tải lên.</p>
       <div class="actions">
         <a class="btn btn-gold" href="https://zalo.me/0911186993">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -181,18 +181,18 @@
       <p class="muted">Bạn có thể dùng FileKho mà không nối Google; kho vẫn chạy đầy đủ trên máy. Khi bạn bấm “Nối Google”, ứng dụng chỉ xin đúng các quyền dưới đây.</p>
     </div>
 
-    <div class="flow" role="img" aria-label="Đường đi của một file: file trên máy bạn được mã hóa ngay trên máy, rồi bản đã mã hóa với tên ngẫu nhiên được tải lên Google Drive của bạn">
+    <div class="flow" role="img" aria-label="Đường đi của một file: file trên máy bạn được mã hóa ngay trên máy, rồi bản đã mã hóa với tên ngẫu nhiên được tải lên Google Drive của bạn, kèm khóa khôi phục">
       <div class="step"><div class="n">1 · Trên máy bạn</div><h3>File đọc được</h3><div class="file">2026-11-27_BAO-GIA_CTY-ABC_v02.xlsx</div><p>Chỉ bạn mở được, trong FileKho.</p></div>
       <div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step k"><div class="n">2 · Vẫn trên máy bạn</div><h3>Mã hóa AES-256-GCM</h3><div class="file">khóa giữ trong TPM / DPAPI</div><p>Khóa không bao giờ rời máy ở dạng đọc được.</p></div>
+      <div class="step k"><div class="n">2 · Vẫn trên máy bạn</div><h3>Mã hóa AES-256-GCM</h3><div class="file">khóa giữ trong TPM / DPAPI</div><p>Khóa mở kho hằng ngày gắn với máy này.</p></div>
       <div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="step"><div class="n">3 · Google Drive của bạn</div><h3>Chỉ thấy dữ liệu đã khóa</h3><div class="file">7f3a9c41e0b2…d85b21e</div><p>Tên ngẫu nhiên, nội dung không đọc được.</p></div>
+      <div class="step"><div class="n">3 · Google Drive của bạn</div><h3>Bản sao đã mã hóa</h3><div class="file">7f3a9c41e0b2…d85b21e</div><p>File tên ngẫu nhiên, kèm khóa khôi phục để bạn lấy lại kho khi đổi máy.</p></div>
     </div>
 
     <div class="scopes">
       <div class="scope">
         <div><div class="k">Quyền</div><h3>Xem và quản lý các file trên Google Drive mà ứng dụng tạo ra</h3><code>drive.file</code></div>
-        <div><div class="k">FileKho dùng để</div><p>Tải lên bản sao đã mã hóa của file trong kho, vào thư mục “FileKho” trên Drive của bạn. Tải lại các bản đó khi bạn khôi phục kho trên máy mới. Chia quyền xem cho đúng Gmail người nhận khi bạn dùng Gửi an toàn. Ứng dụng không thấy và không mở các file khác trên Drive của bạn.</p></div>
+        <div><div class="k">FileKho dùng để</div><p>Tải lên bản sao đã mã hóa của file trong kho, kèm khóa khôi phục, vào thư mục “FileKho” trên Drive của bạn. Tải lại các bản đó khi bạn khôi phục kho trên máy mới. Chia quyền xem cho đúng Gmail người nhận khi bạn dùng Gửi an toàn. Khi nhận file người khác chia sẻ, bạn tự chọn file trong cửa sổ chọn file của Google (Google Picker) và ứng dụng chỉ mở đúng file bạn chọn. Ứng dụng không thấy và không mở các file khác trên Drive của bạn.</p></div>
       </div>
       <div class="scope">
         <div><div class="k">Quyền</div><h3>Gửi email thay bạn</h3><code>gmail.send</code></div>
@@ -250,7 +250,7 @@
     </div>
     <div>
       <details><summary>Quên PIN file Mật thì sao?</summary><p>Bấm “Quên PIN”, đăng nhập đúng tài khoản Google đã nối, nhập mã 6 số gửi tới Gmail đó rồi đặt PIN mới. Nếu bạn mất luôn tài khoản Google chính thì không lấy lại được file Mật; màn đặt PIN lần đầu có ghi rõ điều này.</p></details>
-      <details><summary>Google có đọc được file của tôi trên Drive không?</summary><p>Không. File được mã hóa trên máy bạn trước khi tải lên, tên file trên Drive là mã ngẫu nhiên. Khóa giải mã nằm trên máy bạn, không bao giờ gửi lên Drive ở dạng đọc được.</p></details>
+      <details><summary>Google có đọc được file của tôi trên Drive không?</summary><p>File được mã hóa trên máy bạn trước khi tải lên Drive, tên file là mã ngẫu nhiên. Để bạn lấy lại kho khi đổi máy, khóa khôi phục cũng được cất trong Drive của chính bạn. Ai vào được tài khoản Google của bạn thì có thể mở kho, và về kỹ thuật Google cũng giữ tệp khóa này, nên hãy bật xác minh 2 bước. Nối Google là tùy chọn: không nối thì không có gì được cất trên Drive.</p></details>
       <details><summary>Không nối Google có dùng được không?</summary><p>Được. Thêm file, tìm kiếm, file Mật, sổ công văn đều chạy trên máy. Bạn chỉ mất phần sao lưu lên Drive, Gửi an toàn và lấy lại PIN qua Gmail.</p></details>
       <details><summary>Muốn ngừng cho FileKho dùng Google thì làm thế nào?</summary><p>Vào <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, chọn FileKho, bấm Xóa quyền truy cập. FileKho ngừng đồng bộ ngay; kho trên máy vẫn dùng bình thường.</p></details>
       <details><summary>FileKho có thu phí không?</summary><p>Bản Cá nhân miễn phí. Bản Doanh nghiệp đang phát triển, đơn vị đăng ký sớm được dùng thử miễn phí 3 tháng.</p></details>
@@ -266,7 +266,7 @@
     <p>FileKho is a Windows desktop application that keeps a user's office files in an encrypted vault on their own computer. It names files consistently, finds them by their content (including scanned images, read offline on the device), and keeps a register of incoming and outgoing official letters.</p>
     <p>When the user chooses to connect a Google account, FileKho requests only:</p>
     <ul>
-      <li><code>drive.file</code>: to upload encrypted backup copies of vault files to a "FileKho" folder in the user's own Drive, download them again when restoring on a new computer, and grant view access to a specific recipient when the user sends a file with Secure Send. FileKho cannot see other files in the user's Drive.</li>
+      <li><code>drive.file</code>: to upload encrypted backup copies of vault files and a recovery key to a "FileKho" folder in the user's own Drive, download them again when restoring on a new computer, and grant view access to a specific recipient when the user sends a file with Secure Send. To receive a shared file, the user picks it in the Google Picker, and FileKho opens only the files picked. FileKho cannot see other files in the user's Drive.</li>
       <li><code>gmail.send</code>: to send a verification code to the user's own Gmail when they reset their PIN, security alerts after repeated wrong PIN entries, and a notification to the recipient when the user uses Secure Send. FileKho never reads or deletes the user's mail.</li>
       <li><code>openid</code>, <code>email</code>: to show which account is connected and to check the recipient when opening a shared file.</li>
     </ul>

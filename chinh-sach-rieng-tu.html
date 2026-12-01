@@ -26,7 +26,7 @@
 <main id="noi-dung">
 <div class="doc-head"><div class="wrap">
 <h1>Chính sách riêng tư</h1>
-<p class="muted">Áp dụng cho ứng dụng FileKho trên Windows. Có hiệu lực từ 28/11/2026.</p>
+<p class="muted">Áp dụng cho ứng dụng FileKho trên Windows. Có hiệu lực từ 01/12/2026.</p>
 <div class="langs"><a href="#vi">Tiếng Việt</a><span aria-hidden="true">·</span><a href="#en">English</a></div>
 </div></div>
 <div class="doc"><div class="wrap">
@@ -40,7 +40,7 @@
 <h2>2. Dữ liệu nằm trên máy của bạn</h2>
 <ul>
 <li><b>File bạn đưa vào kho</b> và thông tin đi kèm (tên, thư mục, số công văn, hạn xử lý, sổ công văn, chữ đọc được từ file để tìm kiếm). Tất cả được mã hóa (AES-256-GCM) và lưu trong thư mục kho trên máy bạn.</li>
-<li><b>Khóa mã hóa</b> được giữ bằng chip bảo mật TPM của máy hoặc cơ chế bảo vệ dữ liệu của Windows (DPAPI). PIN file Mật chỉ lưu dạng băm, không lưu dạng đọc được.</li>
+<li><b>Khóa mã hóa</b> được giữ bằng chip bảo mật TPM của máy hoặc cơ chế bảo vệ dữ liệu của Windows (DPAPI). Nếu bạn nối Google, một khóa khôi phục còn được cất trên Drive của bạn (xem mục 7). PIN file Mật chỉ lưu dạng băm, không lưu dạng đọc được.</li>
 <li><b>Mã truy cập Google</b> (refresh token) và khóa API AI do bạn nhập được lưu bằng DPAPI của Windows, chỉ tài khoản Windows của bạn mở được.</li>
 <li>Nhật ký lỗi của ứng dụng nằm trên máy, không chứa tên file, nội dung hay email, và không tự gửi đi đâu.</li>
 </ul>
@@ -50,7 +50,7 @@
 <p>Việc nối Google là tùy chọn. Khi bạn nối, FileKho xin các quyền sau và chỉ dùng đúng cho các việc nêu ra:</p>
 <ul>
 <li><b>Địa chỉ email và định danh tài khoản</b> (<code>openid</code>, <code>email</code>): hiện tài khoản đang nối; kiểm tra bạn đúng là người nhận khi mở file được chia sẻ.</li>
-<li><b>File trên Google Drive do FileKho tạo</b> (<code>drive.file</code>): tải lên bản sao đã mã hóa của file trong kho và danh mục kho vào thư mục "FileKho" trên Drive của bạn; tải các bản đó về khi bạn khôi phục kho; kiểm tra dung lượng Drive còn trống; khi bạn dùng Gửi an toàn, cấp quyền xem file đã mã hóa cho đúng Gmail người nhận do bạn nhập, và thu hồi quyền đó khi bạn bấm Thu hồi hoặc hết hạn. FileKho không xem được các file khác trên Drive của bạn.</li>
+<li><b>File trên Google Drive do FileKho tạo hoặc do bạn tự chọn</b> (<code>drive.file</code>): tải lên bản sao đã mã hóa của file trong kho và danh mục kho, kèm khóa khôi phục, vào thư mục "FileKho" trên Drive của bạn; tải các bản đó về khi bạn khôi phục kho; kiểm tra dung lượng Drive còn trống; khi bạn dùng Gửi an toàn, cấp quyền xem file đã mã hóa cho đúng Gmail người nhận do bạn nhập, và thu hồi quyền đó khi bạn bấm Thu hồi hoặc hết hạn. Khi bạn nhận file được chia sẻ, FileKho mở cửa sổ chọn file của Google (Google Picker) trong trình duyệt; bạn tự chọn file nào thì FileKho chỉ được tải đúng file đó về kho. FileKho không xem được các file khác trên Drive của bạn.</li>
 <li><b>Gửi email</b> (<code>gmail.send</code>): gửi từ Gmail của bạn (a) mã xác nhận tới chính bạn khi đổi hoặc quên PIN, (b) cảnh báo tới chính bạn khi có người nhập sai PIN nhiều lần, (c) thư báo tới người nhận do bạn chọn khi bạn dùng Gửi an toàn. FileKho không đọc, không sửa, không xóa thư trong hộp thư của bạn.</li>
 </ul>
 <p>Dữ liệu Google đi thẳng giữa máy bạn và máy chủ Google, không qua máy chủ nào của tác giả. FileKho không bán, không cho thuê, không chuyển dữ liệu Google của bạn cho bên khác, không dùng cho quảng cáo, không dùng để huấn luyện mô hình AI, và không để con người đọc dữ liệu đó.</p>
@@ -71,7 +71,8 @@
 </ul>
 
 <h2>7. Bảo vệ dữ liệu</h2>
-<p>Mã hóa từng file bằng AES-256-GCM; khóa gắn với máy qua TPM hoặc DPAPI; PIN băm bằng Argon2id; kết nối tới Google dùng HTTPS; ứng dụng chỉ kết nối internet tới Google, tới nhà cung cấp AI bạn chọn (khi bạn cho phép) và tới kho phát hành để kiểm tra bản cập nhật.</p>
+<p>Mã hóa từng file bằng AES-256-GCM; khóa trên máy được bảo vệ bằng TPM hoặc DPAPI; PIN băm bằng Argon2id; kết nối tới Google dùng HTTPS; ứng dụng chỉ kết nối internet tới Google, tới nhà cung cấp AI bạn chọn (khi bạn cho phép) và tới kho phát hành để kiểm tra bản cập nhật.</p>
+<p><b>Khóa khôi phục:</b> khi bạn nối Google, FileKho cất tệp khóa khôi phục trong thư mục "FileKho" trên Drive của tài khoản Google chính để bạn lấy lại kho khi đổi máy hoặc quên PIN. Tệp này không được khóa thêm bằng mật khẩu riêng. Vì vậy ai vào được Drive của bạn thì có thể mở các file trong kho, kể cả file Mật; về kỹ thuật, Google là bên lưu trữ tệp này. Hãy bật xác minh 2 bước cho tài khoản Google. Nếu không nối Google thì không có khóa nào được tải lên.</p>
 
 <h2>8. Trẻ em</h2>
 <p>FileKho dành cho người đi làm, không hướng tới trẻ em dưới 13 tuổi.</p>
@@ -87,7 +88,7 @@
 
 <div id="en" lang="en">
 <h2 style="margin-top:.6em">Privacy Policy (English)</h2>
-<p class="muted">Applies to the FileKho application for Windows. Effective 28 November 2026.</p>
+<p class="muted">Applies to the FileKho application for Windows. Effective 1 December 2026.</p>
 <div class="box"><b>Summary:</b> FileKho runs on your computer and has no server of its own. Your files are encrypted on your device. If you connect Google, encrypted copies are stored in your own Google Drive. The developer does not receive, view or store your data.</div>
 
 <h3>1. Who we are</h3>
@@ -96,7 +97,7 @@
 <h3>2. Data stored on your computer</h3>
 <ul>
 <li><b>Files you add to the vault</b> and their metadata (names, folders, document numbers, due dates, letter register entries, text extracted for search). All of it is encrypted with AES-256-GCM and stored in the vault folder on your computer.</li>
-<li><b>Encryption keys</b> are protected by the device's TPM chip or by Windows Data Protection (DPAPI). The PIN for Secret files is stored only as a salted hash.</li>
+<li><b>Encryption keys</b> are protected by the device's TPM chip or by Windows Data Protection (DPAPI). If you connect Google, a recovery key is also stored in your Drive (see section 7). The PIN for Secret files is stored only as a salted hash.</li>
 <li><b>Google access tokens</b> and any AI API key you enter are stored with Windows DPAPI and can only be read by your Windows account.</li>
 <li>Error logs stay on your computer, contain no file names, contents or email addresses, and are never sent anywhere.</li>
 </ul>
@@ -106,7 +107,7 @@
 <p>Connecting Google is optional. When you connect, FileKho requests the following and uses them only as described:</p>
 <ul>
 <li><b>Email address and account identity</b> (<code>openid</code>, <code>email</code>): to show which account is connected, and to confirm you are the intended recipient when opening a shared file.</li>
-<li><b>Google Drive files created by FileKho</b> (<code>drive.file</code>): to upload encrypted copies of vault files and the encrypted vault catalog to a "FileKho" folder in your Drive; to download them when you restore your vault; to check remaining Drive storage; and, when you use Secure Send, to grant view access to the encrypted file to the Gmail address you enter, and to remove that access when you revoke it or it expires. FileKho cannot see other files in your Drive.</li>
+<li><b>Google Drive files created by FileKho or picked by you</b> (<code>drive.file</code>): to upload encrypted copies of vault files and the encrypted vault catalog, together with a recovery key, to a "FileKho" folder in your Drive; to download them when you restore your vault; to check remaining Drive storage; and, when you use Secure Send, to grant view access to the encrypted file to the Gmail address you enter, and to remove that access when you revoke it or it expires. When you receive a shared file, FileKho opens the Google Picker in your browser; FileKho can download only the files you pick there. FileKho cannot see other files in your Drive.</li>
 <li><b>Send email</b> (<code>gmail.send</code>): to send from your Gmail (a) a verification code to yourself when you change or reset your PIN, (b) a security alert to yourself after repeated wrong PIN entries, and (c) a notification to the recipient you choose when you use Secure Send. FileKho does not read, modify or delete any email in your mailbox.</li>
 </ul>
 <p>Google user data travels directly between your computer and Google's servers and never passes through any server operated by the developer. FileKho does not sell, rent or transfer your Google user data to third parties, does not use it for advertising, does not use it to train AI or machine-learning models, and does not allow humans to read it.</p>
@@ -127,7 +128,8 @@
 </ul>
 
 <h3>7. Security</h3>
-<p>Per-file AES-256-GCM encryption; keys bound to the device via TPM or DPAPI; PIN hashed with Argon2id; HTTPS for all Google connections. The app connects to the internet only to reach Google, the AI provider you chose (when you allow it), and the release host to check for updates.</p>
+<p>Per-file AES-256-GCM encryption; keys on the device protected by TPM or DPAPI; PIN hashed with Argon2id; HTTPS for all Google connections. The app connects to the internet only to reach Google, the AI provider you chose (when you allow it), and the release host to check for updates.</p>
+<p><b>Recovery key:</b> when you connect Google, FileKho stores a recovery key file in the "FileKho" folder in the Drive of your primary Google account, so you can restore your vault on a new computer or reset your PIN. This file is not protected by an additional password. Anyone who gains access to your Drive may therefore be able to open the files in your vault, including Secret files, and Google technically hosts this file. Please turn on 2-Step Verification for your Google account. If you do not connect Google, no key is uploaded.</p>
 
 <h3>8. Children</h3>
 <p>FileKho is intended for working adults and is not directed at children under 13.</p>

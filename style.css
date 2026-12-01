@@ -277,6 +277,8 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:64px 0 8px}
   footer .wrap{grid-template-columns:1fr 1fr}
   footer .wrap>div:first-child{grid-column:1/-1}
 }
+/* Menu không xuống hai dòng ở cửa sổ vừa */
+@media (max-width:860px){.nav a.hide-sm:not(.nav-cta){display:none}}
 @media (max-width:640px){
   body{font-size:16px}
   section{padding-block:64px}
